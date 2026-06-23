@@ -183,3 +183,39 @@
   color: var(--deck-muted);
   font-family: var(--r-code-font);
 }
+
+/* --- Big stat (a single number that earns the slide) --- */
+.reveal .stat {
+  font-family: var(--r-heading-font);
+  font-weight: 700;
+  font-size: 4.2em;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--brand-primary-bright);
+}
+.reveal .stat-label {
+  display: block;
+  margin-top: 0.4em;
+  color: var(--deck-muted);
+  font-size: 0.95em;
+}
+
+/* --- Full-bleed image caption (pair with data-background-image) --- */
+.reveal .bleed-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.4em;
+  margin: 0;
+  font-family: var(--r-code-font);
+  font-size: 0.5em;
+  color: var(--deck-text);
+  background: rgba(0, 0, 0, 0.45);
+  padding: 0.4em 0.8em;
+  border-radius: 8px;
+  display: inline-block;
+}

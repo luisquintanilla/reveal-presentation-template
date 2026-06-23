@@ -1,7 +1,17 @@
 // Build script: assembles the static site into public/ for GitHub Pages.
-// It copies the deck, styles, assets, and the reveal.js files we load.
+// It copies the deck, styles, themes, assets, and the reveal.js files we load.
+// It is theme- and file-count-agnostic: adding a theme or a CSS file needs no
+// change here. Cache-busting is applied to every local CSS link and the deck.
 
-import { cpSync, rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  rmSync,
+  mkdirSync,
+  existsSync,
+  readFileSync,
+  writeFileSync,
+  readdirSync,
+} from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 
@@ -10,7 +20,7 @@ const out = "public";
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const items = ["index.html", "slides.md", "css", "assets"];
+const items = ["index.html", "slides.md", "css", "themes", "assets"];
 for (const item of items) {
   if (existsSync(item)) {
     cpSync(item, join(out, item), { recursive: true });
@@ -29,19 +39,28 @@ function readDeckTitle(markdown) {
   return "TODO Talk Title";
 }
 
-const hashSource = ["css/theme.css", "css/components.css", "slides.md"]
-  .filter(existsSync)
+// Hash every style and the deck so a change to any of them busts the cache.
+function listCss(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".css"))
+    .map((f) => join(dir, f));
+}
+
+const styleFiles = [...listCss("css"), ...listCss("themes"), "slides.md"].filter(existsSync);
+const ver = styleFiles
   .map((f) => readFileSync(f))
-  .reduce((h, buf) => h.update(buf), createHash("sha256"));
-const ver = hashSource.digest("hex").slice(0, 10);
+  .reduce((h, buf) => h.update(buf), createHash("sha256"))
+  .digest("hex")
+  .slice(0, 10);
 
 const indexPath = join(out, "index.html");
 const slides = readFileSync("slides.md", "utf8");
 let html = readFileSync(indexPath, "utf8");
 html = html
   .replace("TODO Talk Title", readDeckTitle(slides))
-  .replace('href="css/theme.css"', `href="css/theme.css?v=${ver}"`)
-  .replace('href="css/components.css"', `href="css/components.css?v=${ver}"`)
+  // Append a cache-busting version to every local css/ and themes/ stylesheet.
+  .replace(/href="((?:css|themes)\/[^"]+\.css)"/g, `href="$1?v=${ver}"`)
   .replace('data-markdown="slides.md"', `data-markdown="slides.md?v=${ver}"`);
 writeFileSync(indexPath, html);
 

@@ -1,7 +1,8 @@
 /* =====================================================================
-   Presentation theme for reveal.js
+   Base deck styling for reveal.js (theme-neutral).
+   This file consumes the design tokens a theme defines (see themes/).
+   It never sets brand colors directly. Swap the theme, not this file.
    Type: Space Grotesk headings + Open Sans body, self-hosted.
-   Tune the brand tokens below for each talk.
    ===================================================================== */
 
 @font-face {
@@ -33,20 +34,6 @@
   src: url("../assets/fonts/open-sans-v34-latin-700.woff2") format("woff2");
 }
 
-:root {
-  --brand-primary: #512bd4;
-  --brand-primary-bright: #a78bfa;
-  --brand-accent: #d600aa;
-  --brand-gradient: linear-gradient(120deg, var(--brand-primary), var(--brand-accent));
-
-  --deck-bg: #1b1b1f;
-  --deck-surface: #232328;
-  --deck-text: #ededf2;
-  --deck-muted: #b4b4be;
-  --deck-line: rgba(255, 255, 255, 0.12);
-  --deck-code-bg: #15151a;
-}
-
 .reveal-viewport {
   background: var(--deck-bg);
 }
@@ -57,7 +44,7 @@
   --r-main-font-size: 28px;
   --r-main-color: var(--deck-text);
   --r-heading-font: "Space Grotesk", "Open Sans", system-ui, sans-serif;
-  --r-heading-color: #ffffff;
+  --r-heading-color: var(--deck-heading);
   --r-heading-font-weight: 700;
   --r-heading-line-height: 1.1;
   --r-heading-letter-spacing: -0.01em;
@@ -66,8 +53,8 @@
   --r-heading2-size: 1.5em;
   --r-heading3-size: 1.1em;
   --r-link-color: var(--brand-primary-bright);
-  --r-link-color-hover: #b9a6ff;
-  --r-selection-background-color: rgba(214, 0, 170, 0.35);
+  --r-link-color-hover: var(--brand-link-hover);
+  --r-selection-background-color: var(--brand-selection);
   --r-code-font: "Cascadia Code", "Fira Code", "SFMono-Regular", Consolas, monospace;
   color: var(--r-main-color);
   font-family: var(--r-main-font);
@@ -109,7 +96,7 @@
 .reveal a {
   color: var(--r-link-color);
   text-decoration: none;
-  border-bottom: 1px solid rgba(138, 109, 240, 0.4);
+  border-bottom: 1px solid var(--brand-link-underline);
 }
 .reveal a:hover {
   color: var(--r-link-color-hover);
@@ -136,8 +123,8 @@
   font-family: var(--r-code-font);
 }
 .reveal :not(pre) > code {
-  background: rgba(138, 109, 240, 0.14);
-  color: #d9ccff;
+  background: var(--brand-inline-code-bg);
+  color: var(--brand-inline-code-text);
   padding: 0.1em 0.4em;
   border-radius: 6px;
   font-size: 0.92em;
@@ -163,7 +150,7 @@
 .reveal blockquote {
   width: 92%;
   border-left: 4px solid var(--brand-accent);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--deck-quote-bg);
   color: var(--deck-text);
   padding: 0.8em 1em;
   border-radius: 10px;

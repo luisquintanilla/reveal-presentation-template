@@ -1,0 +1,6 @@
+claim:   A slide claim earns trust when its smallest sample runs.
+runtime: .NET 10.0.0
+os:      Ubuntu 24.04.4 LTS
+arch:    X64
+check:   sum(1..100) = 5050
+status:  PASS

@@ -1,5 +1,0 @@
-sample: hello-ai
-claim: A slide claim earns trust when its smallest sample runs.
-prompt: Say hello to the audience in one short sentence.
-result: TODO replace this placeholder with output from a real model run.
-status: local scaffold verified; model grounding still needed

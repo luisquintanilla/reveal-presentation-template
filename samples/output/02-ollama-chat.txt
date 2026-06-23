@@ -1,0 +1,4 @@
+model:  llama3.2:1b
+prompt: In one short sentence, tell a developer audience why to ground slides on real runs.
+reply:  Grounding slides on actual run data ensures accuracy and reliability in analytics, as it eliminates the need for manual calculations or assumptions about user behavior.
+status: grounded (one real local run)

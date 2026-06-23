@@ -44,7 +44,7 @@ Collect:
 - Required secrets or sign-in steps, without printing secret values.
 - The exact command we expect to run.
 
-If the claim is about AI output, identify the real model and provider. Prefer the same model the talk names. For Luis's .NET AI talks, this often means gpt-5-mini on Azure OpenAI or GitHub Models.
+If the claim is about AI output, identify the real model and provider. Prefer the same model the talk names. The template ships two ready paths: a local model via Ollama (`samples/02-ollama-chat.cs`, no token) and a cloud model via GitHub Models (`samples/03-github-models.py`, any GitHub token).
 
 ### 2. Reflect (say what would prove it)
 

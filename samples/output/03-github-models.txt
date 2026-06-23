@@ -1,0 +1,4 @@
+model:  openai/gpt-4o-mini
+prompt: In one short sentence, tell a developer audience why to ground slides on real runs.
+reply:  Grounding slides on real runs ensures practical relevance and enhances the effectiveness of the presentation by showcasing real-world application and performance.
+status: grounded (one real cloud run)
