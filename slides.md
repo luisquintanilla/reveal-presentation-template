@@ -4,7 +4,7 @@ subtitle: A deck you can clone, extend, and ground on real runs
 speaker: Your Name
 event: Use this template
 date: TODO Date
-repo: TODO Repo URL after publishing
+repo: https://github.com/luisquintanilla/reveal-presentation-template
 -->
 
 <!-- This file is the single source of truth for the deck. It is also a live tour of the
@@ -250,7 +250,7 @@ is the operating manual for both.
 - Read `AGENTS.md` to see how to extend it, by hand or with an assistant
 - Replace these slides with your talk and ground every claim
 
-<p class="foot">TODO Repo URL after publishing</p>
+<p class="foot">github.com/luisquintanilla/reveal-presentation-template</p>
 
 Note:
 End with one action. Do not recap every slide.

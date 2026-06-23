@@ -13,10 +13,16 @@
     "revealjs",
     "presentation",
     "slides",
-    "samples"
+    "samples",
+    "template"
   ],
-  "author": "TODO Speaker",
+  "author": "luisquintanilla",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luisquintanilla/reveal-presentation-template.git"
+  },
+  "homepage": "https://luisquintanilla.github.io/reveal-presentation-template/",
   "dependencies": {
     "reveal.js": "^5.1.0"
   }
