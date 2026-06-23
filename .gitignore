@@ -1,0 +1,12 @@
+node_modules/
+public/
+.DS_Store
+.env
+.env.*
+
+# .NET local build output
+bin/
+obj/
+
+# Local captures you are still editing
+samples/output/*.draft.txt
